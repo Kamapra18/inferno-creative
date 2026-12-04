@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useState, useEffect } from "react";
 import {
   Eye,
   Camera,
@@ -66,8 +66,21 @@ const getPortoHref = (category: string) => {
 };
 
 const PaketSection = ({ category = "all" }: Props) => {
+  const [activeCategory, setActiveCategory] = useState<PaketCategory>(category);
+
+  useEffect(() => {
+    setActiveCategory(category);
+  }, [category]);
+
+  const handleCategoryChange = (cat: (typeof categories)[number]) => {
+    setActiveCategory(cat.id);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", cat.href);
+    }
+  };
+
   const getCategoryMeta = () => {
-    switch (category) {
+    switch (activeCategory) {
       case "foto-video":
         return {
           title: "Paket Dokumentasi Foto & Video",
@@ -132,12 +145,13 @@ const PaketSection = ({ category = "all" }: Props) => {
         <div className="flex justify-center items-center gap-2.5 sm:gap-3 flex-wrap mb-12">
           {categories.map((cat) => {
             const Icon = cat.icon;
-            const isActive = category === cat.id;
+            const isActive = activeCategory === cat.id;
 
             return (
-              <Link
+              <button
                 key={cat.id}
-                href={cat.href}
+                type="button"
+                onClick={() => handleCategoryChange(cat)}
                 className={`group inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 border backdrop-blur-md cursor-pointer ${
                   isActive
                     ? "bg-gradient-to-r from-red-600 to-red-800 text-white border-red-500/60 shadow-lg shadow-red-950/60 scale-105"
@@ -148,7 +162,7 @@ const PaketSection = ({ category = "all" }: Props) => {
                   className={isActive ? "text-white" : "text-white/70 group-hover:text-white"}
                 />
                 <span>{cat.label}</span>
-              </Link>
+              </button>
             );
           })}
         </div>
@@ -157,12 +171,11 @@ const PaketSection = ({ category = "all" }: Props) => {
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${data.length === 4 ? "lg:grid-cols-4 md:grid-cols-2" : "md:grid-cols-3"} gap-6`}>
           {data.map((paket, index) => (
             <motion.div
-              key={index}
+              key={`${activeCategory}-${paket.title}`}
               className="relative rounded-3xl p-6 md:p-7 bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl flex flex-col justify-between hover:bg-white/[0.14] hover:border-white/35 transition-all duration-300 cursor-default group"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}>
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.08 }}>
               <div>
                 {/* Badge Promo/Populer jika ada */}
                 {paket.badge && (

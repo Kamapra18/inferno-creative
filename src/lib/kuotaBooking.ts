@@ -5,7 +5,6 @@ export type BookingTerdaftar = {
 };
 
 export const KATEGORI_BOOKING = [
-  { value: "Paket Testing", harga: "Rp 1" },
   { value: "Prewedding Foto", harga: "Rp 1.500.000" },
   { value: "Prewedding Video", harga: "Rp 1.500.000" },
   { value: "Prewedding Foto & Video", harga: "Rp 3.000.000" },
@@ -41,12 +40,12 @@ export function grupKategori(kategori: string) {
 export function resolveKategori(service: string | null): { kategori: string; harga: string; paketAsli?: string } {
   const defaultKat = { kategori: KATEGORI_BOOKING[0].value, harga: KATEGORI_BOOKING[0].harga };
   if (!service) return defaultKat;
-  
+
   const s = service.toLowerCase();
-  
+
   // Try exact match first to prevent greedy substring matching
   let match = KATEGORI_BOOKING.find((k) => k.value.toLowerCase() === s);
-  
+
   // Manual mapping for cases where package title differs significantly from options
   if (!match) {
     if (s.includes("photobooth softcopy")) {
@@ -58,11 +57,11 @@ export function resolveKategori(service: string | null): { kategori: string; har
   if (!match) {
     match = KATEGORI_BOOKING.find((k) => k.value.toLowerCase().includes(s) || s.includes(k.value.toLowerCase()));
   }
-  
+
   if (match) {
     return { kategori: match.value, harga: match.harga, paketAsli: service };
   }
-  
+
   return { ...defaultKat, paketAsli: service };
 }
 
