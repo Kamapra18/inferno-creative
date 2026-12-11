@@ -30,9 +30,9 @@ export default function CardLink() {
             letterSpacing: "0.02em",
           }}>
           Inferno Photobooth <br />
-          <span className="text-[16px]">Wedding & Metatah Of </span>
+          <span className="text-[16px]">Wedding Of </span>
           <br />
-          <span className="text-[16px]">Budi & Cintya & Rai Buda </span>
+          <span className="text-[16px]">Adhi & Rima</span>
         </h1>
 
         <p
