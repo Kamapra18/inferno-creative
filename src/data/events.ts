@@ -10,12 +10,12 @@ export type Event = {
 export const events: Event[] = [
   {
     id: 1,
-    slug: "Budi & Cintya",
-    name: "Wedding and Metatah \n Budi & Cintya & Rai Buda",
+    slug: "Adhi & Rima",
+    name: "Wedding Adhi & Rima",
     frame:
-      "https://drive.google.com/drive/folders/1f2zUmm7dosXfRpCnBaWM6EKankjN0f6q",
+      "https://drive.google.com/drive/folders/1L3gu83DUFidMSDy4jKLJDE2gwsUBcpQQ",
     video:
-      "https://drive.google.com/drive/folders/1r2-ZwQGwEDgUn6y8Wmmkp3jZvph80yLg",
-    raw: "https://drive.google.com/drive/folders/1IDJNjWpd3-oRMHc62BbWvfdf2oSRnSb9",
+      "https://drive.google.com/drive/folders/1YktoXm-oFCiVvRrW2_-0hrQ-1ztIaMBE",
+    raw: "https://drive.google.com/drive/folders/1NofGTX034unbpCgHBhw4rMBN7IoPtoZY",
   },
 ];
